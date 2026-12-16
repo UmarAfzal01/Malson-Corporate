@@ -6,50 +6,45 @@ import { ArrowRight, ArrowUp } from 'lucide-react';
 const BENEFIT_CARDS = [
   {
     id: '01',
-    title: 'Research',
+    title: 'Maqsood Brothers',
     description:
-      'AI, or artificial intelligence, refers to the simulation of human intelligence in machines that are programmed.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
-    href: '#companies',
+      'Government supply, contracting, Pakistan Railways',
+    image: '/images/partners/01.png',
+    href: '/work',
   },
   {
     id: '02',
-    title: 'Maqsood Brothers',
+    title: 'FM Enterprises',
     description:
-      'Large-scale government supply, institutional procurement, and dependable national distribution infrastructure.',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85',
-    href: '#companies',
+      'Turnkey engineering, manufacturing, industrial maintenance',
+    image: '/images/partners/02.png',
+    href: '/work',
   },
   {
     id: '03',
-    title: 'FM Enterprises',
+    title: 'Usman Enterprises',
     description:
-      'Turnkey engineering execution, industrial systems integration, and structured project delivery.',
-    image:
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85',
-    href: '#companies',
+      'Industrial HVAC and refrigeration distribution, engineering components',
+    image: '/images/partners/03.png',
+    href: '/work',
   },
   {
     id: '04',
-    title: 'Advisory & Strategy',
+    title: 'Malik & Malik Trading DWC LLC (Dubai)',
     description:
-      'Executive governance, financial structuring, and cross-sector growth planning for enterprise clients.',
-    image:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1800&q=85',
-    href: '#advisory',
+      'International trade, offshore financial structuring',
+    image: '/images/partners/04.png',
+    href: '/work',
   },
   {
     id: '05',
-    title: 'Global Trade & Steel',
+    title: 'Najum Iron & Steel Trading Co.',
     description:
-      'Cross-border sourcing, industrial HVAC & steel supply chains, and regional logistics coordination.',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85',
-    href: '#sectors',
+      'Structural steel, sheet imports, raw material processing',
+    image: '/images/partners/05.png',
+    href: '/work',
   },
-];
+];  
 
 export default function GroupBenefitsAccordion() {
   const [activeIndex, setActiveIndex] = useState(0);

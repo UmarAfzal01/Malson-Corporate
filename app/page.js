@@ -17,7 +17,7 @@ export default function HomePage() {
       <AboutParallax />
       <GroupBenefitsAccordion />
       {/* <LogosAndPillars /> */}
-      <AdvisoryPlans/>
+      {/* <AdvisoryPlans/> */}
       <VisualShowcaseSlider />
       <SolutionsDonutAndStats />
       <TestimonialParallaxBanner />

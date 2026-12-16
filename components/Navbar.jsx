@@ -14,7 +14,7 @@ export default function Navbar() {
   }, []);
 
   const menuItems = [
-    { label: 'Home', href: '#home', hasCaret: true },
+    { label: 'Home', href: '/', hasCaret: true },
     { label: 'About', href: '#about', hasCaret: true },
     { label: 'Companies', href: '#companies', hasCaret: true },
     { label: 'Sectors', href: '#sectors', hasCaret: true },
@@ -32,7 +32,7 @@ export default function Navbar() {
     >
       <div className="max-w-[1520px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
         {/* Left Brand Mark + Larger MALSON Wordmark */}
-        <a href="#home" className="flex items-center gap-3.5 group shrink-0">
+        <a href="/" className="flex items-center gap-3.5 group shrink-0">
           <svg
             width="28"
             height="28"
