@@ -42,7 +42,6 @@ function EngineModel({ scrollProgressRef }) {
           if ('envMapIntensity' in mat) {
             mat.envMapIntensity = 1.65;
           }
-          // Lift near-black base colors slightly so dark steel/cast parts don't crush to pure black
           if (mat.color) {
             const luminance =
               0.2126 * mat.color.r + 0.7152 * mat.color.g + 0.0722 * mat.color.b;
@@ -62,7 +61,7 @@ function EngineModel({ scrollProgressRef }) {
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 2.4 / maxDim;
+    const scale = 2.15 / maxDim;
 
     return {
       normalizedScene: cloned,
@@ -75,9 +74,22 @@ function EngineModel({ scrollProgressRef }) {
     const p = scrollProgressRef.current ?? 0;
     if (!groupRef.current) return;
 
+    // Default (p = 0): centered on screen (x = 0, scale = 1)
+    // On scroll (p -> 1): shifts further to the right and scales up
+    const targetPosX = p * 1.35;
+    const targetPosY = -0.05 + p * 0.04;
+    const targetScale = 1 + p * 0.32;
+
     const targetRotY = p * Math.PI * 1.4 - 0.35;
     const targetRotX = Math.sin(p * Math.PI) * 0.24 + 0.08;
     const targetRotZ = (p - 0.5) * -0.14;
+
+    groupRef.current.position.x += (targetPosX - groupRef.current.position.x) * 0.1;
+    groupRef.current.position.y += (targetPosY - groupRef.current.position.y) * 0.1;
+
+    const nextScale =
+      groupRef.current.scale.x + (targetScale - groupRef.current.scale.x) * 0.1;
+    groupRef.current.scale.setScalar(nextScale);
 
     groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * 0.1;
     groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * 0.1;
@@ -85,7 +97,7 @@ function EngineModel({ scrollProgressRef }) {
   });
 
   return (
-    <group ref={groupRef} position={[0.85, -0.05, 0]}>
+    <group ref={groupRef} position={[0, -0.05, 0]}>
       <primitive
         object={normalizedScene}
         scale={baseScale}
@@ -102,7 +114,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0.35, 4.6], fov: 38 }}
+      camera={{ position: [0, 0.35, 4.8], fov: 38 }}
       gl={{
         antialias: true,
         alpha: true,
@@ -123,7 +135,6 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
       <directionalLight position={[0, -4, -4]} intensity={0.9} />
 
       <Environment resolution={256} environmentIntensity={1.6}>
-        {/* Overhead softbox */}
         <Lightformer
           form="rect"
           intensity={2.6}
@@ -132,7 +143,6 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
           rotation={[Math.PI / 2, 0, 0]}
           scale={[12, 8, 1]}
         />
-        {/* Front-left & front-right studio panels */}
         <Lightformer
           form="rect"
           intensity={2.2}
@@ -149,7 +159,6 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
           rotation={[0, -Math.PI / 4, 0]}
           scale={[8, 6, 1]}
         />
-        {/* Lower bounce so underside/crankcase isn't black */}
         <Lightformer
           form="rect"
           intensity={1.6}
@@ -163,7 +172,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
       <EngineModel scrollProgressRef={scrollProgressRef} />
 
       <ContactShadows
-        position={[0.85, -1.45, 0]}
+        position={[0.45, -1.45, 0]}
         opacity={0.45}
         scale={7}
         blur={2.4}
