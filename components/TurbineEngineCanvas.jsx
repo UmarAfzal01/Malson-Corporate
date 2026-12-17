@@ -61,7 +61,7 @@ function EngineModel({ scrollProgressRef }) {
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 2.6 / maxDim;
+    const scale = 2.25 / maxDim;
 
     return {
       normalizedScene: cloned,
@@ -74,15 +74,15 @@ useFrame(() => {
     const p = scrollProgressRef.current ?? 0;
     if (!groupRef.current) return;
 
-    // Default (p = 0): side view, centered; On scroll (p -> 1): shifts right, scales up & turns
-    const targetPosX = p * 1.95;
-    const targetPosY = -0.05 + p * 0.04;
-    const targetScale = 1.05 + p * 0.43;
+    // Further right at p = 1, while keeping the vertical centering and scale
+    const targetPosX = p * 1.5;
+    const targetPosY = -0.05 + p * 0.015;
+    const targetScale = 1.0 + p * 0.2;
 
-    // Use -Math.PI / 2 instead if you want the opposite side profile at the start
-    const targetRotY = Math.PI / 2 + p * Math.PI * 1.35;
-    const targetRotX = Math.sin(p * Math.PI) * 0.22;
-    const targetRotZ = p * -0.12;
+    // Starts at Math.PI / 2 and angles further left on screen as scroll progresses
+    const targetRotY = Math.PI / 2 + p * Math.PI * 2 - p * 0.45;
+    const targetRotX = Math.sin(p * Math.PI) * 0.07;
+    const targetRotZ = Math.sin(p * Math.PI) * -0.025;
 
     groupRef.current.position.x += (targetPosX - groupRef.current.position.x) * 0.1;
     groupRef.current.position.y += (targetPosY - groupRef.current.position.y) * 0.1;
@@ -95,6 +95,7 @@ useFrame(() => {
     groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * 0.1;
     groupRef.current.rotation.z += (targetRotZ - groupRef.current.rotation.z) * 0.1;
   });
+
   return (
     <group ref={groupRef} position={[0, -0.05, 0]}>
       <primitive
@@ -171,9 +172,9 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
       <EngineModel scrollProgressRef={scrollProgressRef} />
 
       <ContactShadows
-        position={[0.75, -1.55, 0]}
+        position={[0.65, -1.45, 0]}
         opacity={0.45}
-        scale={8}
+        scale={7.5}
         blur={2.4}
         far={3.5}
         color="#262626"
