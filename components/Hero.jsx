@@ -60,9 +60,9 @@ export default function Hero() {
   }, [scrollYProgress]);
 
   // Sub-headline, copy, and CTA scroll reveals
-  const subheadY = useTransform(scrollYProgress, [0.22, 0.58], [36, 0]);
+  const subheadY = useTransform(scrollYProgress, [0.22, 0.58], [28, 0]);
   const subheadOpacity = useTransform(scrollYProgress, [0.22, 0.58], [0, 1]);
-  const copyY = useTransform(scrollYProgress, [0.34, 0.72], [28, 0]);
+  const copyY = useTransform(scrollYProgress, [0.34, 0.72], [22, 0]);
   const copyOpacity = useTransform(scrollYProgress, [0.34, 0.72], [0, 1]);
   const ctaScale = useTransform(scrollYProgress, [0.3, 0.68], [0.85, 1]);
   const ctaOpacity = useTransform(scrollYProgress, [0.3, 0.68], [0, 1]);
@@ -118,7 +118,7 @@ export default function Hero() {
       className="relative h-[220svh] bg-black overflow-x-clip"
     >
       {/* Sticky 100svh Editorial Stage */}
-      <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-between pt-20 pb-7 md:pt-24 md:pb-9 overflow-hidden bg-black">
+      <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-start gap-6 sm:gap-8 md:gap-10 pt-20 pb-7 md:pt-24 md:pb-9 overflow-hidden bg-black">
         {/* Gray Color Rising From Bottom of Section */}
         <div
           aria-hidden="true"
@@ -135,11 +135,11 @@ export default function Hero() {
           </Suspense>
         </div>
 
-        {/* Masked Single-Line Wordmark Reveal */}
-        <div className="w-full relative z-20 px-3 sm:px-6">
+        {/* Balanced Left-Shifted Single-Line Wordmark Reveal */}
+        <div className="w-full relative z-20 px-4 sm:px-8 md:px-10">
           <h1
-            style={{ fontSize: 'clamp(48px, 21.5vw, 390px)' }}
-            className="font-bold uppercase whitespace-nowrap tracking-[-0.05em] leading-[0.92] text-center w-full select-none"
+            style={{ fontSize: 'clamp(44px, 18.8vw, 330px)' }}
+            className="font-bold uppercase whitespace-nowrap tracking-[-0.05em] leading-[0.92] text-left w-full select-none"
           >
             {LETTERS.map((char, index) => (
               <RevealLetter
@@ -152,8 +152,8 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Bottom Editorial Copy + Magnetic CTA */}
-        <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 items-end max-w-[1640px] w-full mx-auto px-5 sm:px-8 md:px-12 pb-2">
+        {/* Bottom Editorial Copy + Magnetic CTA closer to MALSON */}
+        <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 items-start max-w-[1640px] w-full px-4 sm:px-8 md:px-10">
           <div className="md:col-span-7">
             <div className="overflow-hidden">
               <motion.h2
@@ -198,7 +198,7 @@ export default function Hero() {
         </div>
 
         {/* Bottom Viewport Bar */}
-        <div className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 md:px-12 pt-4 flex flex-wrap items-center justify-between gap-4 text-[12px] text-white/80 relative z-20">
+        <div className="mt-auto w-full px-4 sm:px-8 md:px-10 pt-4 flex flex-wrap items-center justify-between gap-4 text-[12px] text-white/80 relative z-20">
           <span>+1 800 123 456 789</span>
           <a
             href="mailto:malson@mail.com"
