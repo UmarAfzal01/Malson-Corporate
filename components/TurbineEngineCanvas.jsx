@@ -61,7 +61,7 @@ function EngineModel({ scrollProgressRef }) {
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 2.15 / maxDim;
+    const scale = 2.6 / maxDim;
 
     return {
       normalizedScene: cloned,
@@ -76,9 +76,9 @@ function EngineModel({ scrollProgressRef }) {
 
     // Default (p = 0): centered on screen (x = 0, scale = 1)
     // On scroll (p -> 1): shifts further to the right and scales up
-    const targetPosX = p * 1.35;
+    const targetPosX = p * 1.95;
     const targetPosY = -0.05 + p * 0.04;
-    const targetScale = 1 + p * 0.32;
+    const targetScale = 1.05 + p * 0.43;
 
     const targetRotY = p * Math.PI * 1.4 - 0.35;
     const targetRotX = Math.sin(p * Math.PI) * 0.24 + 0.08;
