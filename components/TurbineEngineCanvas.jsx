@@ -70,19 +70,19 @@ function EngineModel({ scrollProgressRef }) {
     };
   }, [gltf.scene]);
 
-  useFrame(() => {
+useFrame(() => {
     const p = scrollProgressRef.current ?? 0;
     if (!groupRef.current) return;
 
-    // Default (p = 0): centered on screen (x = 0, scale = 1)
-    // On scroll (p -> 1): shifts further to the right and scales up
+    // Default (p = 0): side view, centered; On scroll (p -> 1): shifts right, scales up & turns
     const targetPosX = p * 1.95;
     const targetPosY = -0.05 + p * 0.04;
     const targetScale = 1.05 + p * 0.43;
 
-    const targetRotY = p * Math.PI * 1.4 - 0.35;
-    const targetRotX = Math.sin(p * Math.PI) * 0.24 + 0.08;
-    const targetRotZ = (p - 0.5) * -0.14;
+    // Use -Math.PI / 2 instead if you want the opposite side profile at the start
+    const targetRotY = Math.PI / 2 + p * Math.PI * 1.35;
+    const targetRotX = Math.sin(p * Math.PI) * 0.22;
+    const targetRotZ = p * -0.12;
 
     groupRef.current.position.x += (targetPosX - groupRef.current.position.x) * 0.1;
     groupRef.current.position.y += (targetPosY - groupRef.current.position.y) * 0.1;
@@ -95,7 +95,6 @@ function EngineModel({ scrollProgressRef }) {
     groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * 0.1;
     groupRef.current.rotation.z += (targetRotZ - groupRef.current.rotation.z) * 0.1;
   });
-
   return (
     <group ref={groupRef} position={[0, -0.05, 0]}>
       <primitive
@@ -114,7 +113,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0.35, 4.8], fov: 38 }}
+      camera={{ position: [0, 0.25, 4.8], fov: 38 }}
       gl={{
         antialias: true,
         alpha: true,
@@ -172,11 +171,11 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
       <EngineModel scrollProgressRef={scrollProgressRef} />
 
       <ContactShadows
-        position={[0.45, -1.45, 0]}
+        position={[0.75, -1.55, 0]}
         opacity={0.45}
-        scale={7}
+        scale={8}
         blur={2.4}
-        far={3}
+        far={3.5}
         color="#262626"
       />
     </Canvas>
