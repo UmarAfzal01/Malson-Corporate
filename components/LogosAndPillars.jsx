@@ -46,11 +46,11 @@ export default function LogosAndPillars() {
     <section id="sectors" className="pb-20 bg-white">
       <div className="max-w-[1160px] mx-auto px-6 md:px-10">
         {/* 6 Minimal Monochrome Logo Icons */}
-        <div className="py-8 border-b border-black/[0.07] grid grid-cols-3 sm:grid-cols-6 gap-6 items-center justify-items-center text-[#9BA19D]">
+        <div className="py-8 border-b border-black/[0.07] grid grid-cols-3 sm:grid-cols-6 gap-6 items-center justify-items-center text-body">
           {brandIcons.map(({ Icon, label }) => (
             <div
               key={label}
-              className="flex flex-col items-center gap-1.5 hover:text-[#163828] transition-colors"
+              className="flex flex-col items-center gap-1.5 hover:text-brand-accent transition-colors"
             >
               <Icon className="w-5 h-5 stroke-[1.5]" />
               <span className="text-[9px] uppercase tracking-[0.18em] font-medium">
@@ -62,10 +62,10 @@ export default function LogosAndPillars() {
 
         {/* Centered Section Header */}
         <div className="mt-20 text-center max-w-md mx-auto">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6E7671]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-body">
             Core Sectors
           </span>
-          <h2 className="mt-2 text-[26px] sm:text-[32px] font-medium tracking-[-0.02em] leading-[1.2] text-[#141917]">
+          <h2 className="mt-2 text-[26px] sm:text-[32px] font-medium tracking-[-0.02em] leading-[1.2] text-heading">
             Choose the Plan that <br />
             Works for You
           </h2>
@@ -82,17 +82,17 @@ export default function LogosAndPillars() {
               transition={{ duration: 0.55, delay: idx * 0.1 }}
               className="px-6 py-10 text-center flex flex-col items-center group"
             >
-              <Icon className="w-6 h-6 text-[#163828] stroke-[1.5]" />
-              <h3 className="mt-4 text-[16px] font-semibold text-[#141917]">
+              <Icon className="w-6 h-6 text-brand-accent stroke-[1.5]" />
+              <h3 className="mt-4 text-[16px] font-semibold text-heading">
                 {title}
               </h3>
-              <p className="mt-2.5 text-[12px] text-[#6A726E] leading-[1.65] max-w-[250px]">
+              <p className="mt-2.5 text-[12px] text-body leading-[1.65] max-w-[250px]">
                 {description}
               </p>
               <a
                 href="#companies"
                 aria-label={title}
-                className="mt-6 w-8 h-8 rounded-full border border-[#163828]/25 flex items-center justify-center text-[#163828] group-hover:bg-[#163828] group-hover:text-white transition-all"
+                className="mt-6 w-8 h-8 rounded-full border border-brand-accent/25 flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-all"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>

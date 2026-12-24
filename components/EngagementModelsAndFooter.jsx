@@ -103,7 +103,7 @@ function MagneticLineBadge({ href = 'mailto:hello@malson.com', children }) {
         href={href}
         style={{ x: springX, y: springY }}
         whileTap={{ scale: 0.96 }}
-        className="relative w-[96px] h-[96px] sm:w-[124px] sm:h-[124px] md:w-[138px] md:h-[138px] rounded-full bg-[#191C1A] group-hover/badge:bg-[#163828] text-white flex items-center justify-center text-center px-3 shadow-[0_14px_34px_rgba(0,0,0,0.22)] transition-colors duration-300 will-change-transform"
+        className="relative w-[96px] h-[96px] sm:w-[124px] sm:h-[124px] md:w-[138px] md:h-[138px] rounded-full bg-brand-primary group-hover/badge:bg-brand-accent text-white flex items-center justify-center text-center px-3 shadow-[0_14px_34px_rgba(0,0,0,0.22)] transition-colors duration-300 will-change-transform"
       >
         <motion.span
           style={{ x: springTextX, y: springTextY }}
@@ -138,7 +138,7 @@ export default function EngagementModelsAndFooter() {
   };
 
   return (
-    <div ref={sectionRef} id="pricing" className="bg-white text-[#171B19]">
+    <div ref={sectionRef} id="pricing" className="bg-white text-heading">
       {/* Pricing / Engagement Models Section */}
       <section className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-12 pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-24">
         <motion.div
@@ -148,10 +148,10 @@ export default function EngagementModelsAndFooter() {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6"
         >
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#B5956B]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brand-accent">
               OUR PRICING PLANS
             </p>
-            <h2 className="mt-3 text-[36px] sm:text-[46px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.08] text-[#171B19]">
+            <h2 className="mt-3 text-[36px] sm:text-[46px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.08] text-heading">
               Choose the Plan that <br />
               Works for You
             </h2>
@@ -161,10 +161,10 @@ export default function EngagementModelsAndFooter() {
             href="#get-in-touch"
             className="inline-flex items-center gap-3 self-start sm:self-auto group cursor-pointer"
           >
-            <span className="w-11 h-11 rounded-full border border-[#D8D4CC] flex items-center justify-center text-[#171B19] transition-all duration-300 group-hover:border-[#163828] group-hover:bg-[#163828] group-hover:text-white">
+            <span className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-heading transition-all duration-300 group-hover:border-brand-accent group-hover:bg-brand-accent group-hover:text-white">
               <ArrowRight className="w-4 h-4 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-0.5" />
             </span>
-            <span className="text-[12.5px] font-normal text-[#232825] transition-colors duration-300 group-hover:text-[#163828]">
+            <span className="text-[12.5px] font-normal text-heading transition-colors duration-300 group-hover:text-brand-accent">
               Get In Touch
             </span>
           </a>
@@ -192,20 +192,20 @@ export default function EngagementModelsAndFooter() {
                 onClick={() => setSelectedPlanId(plan.id)}
                 className={`relative px-7 sm:px-9 py-10 sm:py-11 flex flex-col justify-between transition-all duration-400 ease-out cursor-pointer ${
                   isHighlighted
-                    ? 'bg-[#ECE7DD] shadow-[0_12px_32px_rgba(22,56,40,0.06)]'
-                    : 'bg-transparent hover:bg-[#ECE7DD]/70'
+                    ? 'bg-line shadow-[0_12px_32px_rgba(17,17,17,0.06)]'
+                    : 'bg-transparent hover:bg-line/70'
                 }`}
               >
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-normal tracking-[-0.02em] text-[#171B19]">
+                  <h3 className="text-[20px] sm:text-[22px] font-normal tracking-[-0.02em] text-heading">
                     {plan.name}
                   </h3>
 
                   <div className="mt-5 flex items-baseline gap-1.5">
-                    <span className="text-[42px] sm:text-[48px] font-medium tracking-[-0.03em] leading-none text-[#B5956B]">
+                    <span className="text-[42px] sm:text-[48px] font-medium tracking-[-0.03em] leading-none text-brand-accent">
                       {plan.price}
                     </span>
-                    <span className="text-[12.5px] font-medium text-[#171B19]">
+                    <span className="text-[12.5px] font-medium text-heading">
                       {plan.period}
                     </span>
                   </div>
@@ -215,8 +215,8 @@ export default function EngagementModelsAndFooter() {
                     onClick={(e) => e.stopPropagation()}
                     className={`mt-7 w-full py-3.5 px-6 rounded-full border text-center text-[13px] font-normal transition-all duration-300 block ${
                       isHighlighted
-                        ? 'border-[#171B19] bg-transparent text-[#171B19] hover:bg-[#163828] hover:border-[#163828] hover:text-white'
-                        : 'border-[#D5D1C8] bg-transparent text-[#171B19] hover:border-[#163828] hover:bg-[#163828] hover:text-white'
+                        ? 'border-heading bg-transparent text-heading hover:bg-brand-accent hover:border-brand-accent hover:text-white'
+                        : 'border-line bg-transparent text-heading hover:border-brand-accent hover:bg-brand-accent hover:text-white'
                     }`}
                   >
                     Choose a Plan
@@ -226,13 +226,13 @@ export default function EngagementModelsAndFooter() {
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-3 text-[13px] sm:text-[13.5px] text-[#262B28]"
+                        className="flex items-center gap-3 text-[13px] sm:text-[13.5px] text-heading"
                       >
                         <span
                           className={`w-2.5 h-2.5 rounded-full border shrink-0 transition-colors duration-300 ${
                             isHighlighted
-                              ? 'border-[#B5956B] bg-[#B5956B]/20'
-                              : 'border-[#B5956B]'
+                              ? 'border-brand-accent bg-brand-accent/20'
+                              : 'border-brand-accent'
                           }`}
                         />
                         <span>{feature}</span>
@@ -264,7 +264,7 @@ export default function EngagementModelsAndFooter() {
                 aria-label="GET IN TOUCH"
                 style={{
                   backgroundImage:
-                    'linear-gradient(135deg, rgba(22,56,40,0.68), rgba(23,27,25,0.45)), url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")',
+                    'linear-gradient(135deg, rgba(17,17,17,0.68), rgba(17,17,17,0.45)), url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")',
                   backgroundAttachment: 'fixed',
                   backgroundPosition: 'center center',
                   backgroundSize: 'cover',
@@ -288,7 +288,7 @@ export default function EngagementModelsAndFooter() {
       {/* Deep Forest-Green Editorial Footer */}
       <footer
         id="contact"
-        className="relative bg-gradient-to-br from-[#0F261B] via-[#163828] to-[#0B140F] text-[#EFECE6] py-22 sm:py-28 md:py-32 overflow-hidden"
+        className="relative bg-gradient-to-br from-brand-primary via-brand-primary to-brand-primary text-on-dark py-22 sm:py-28 md:py-32 overflow-hidden"
       >
         <div className="max-w-[1380px] mx-auto px-6 sm:px-12 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-stretch">
@@ -325,7 +325,7 @@ export default function EngagementModelsAndFooter() {
                   href="#get-in-touch"
                   className="mt-9 inline-flex items-center gap-4 group cursor-pointer"
                 >
-                  <span className="w-12 h-12 rounded-full bg-[#B5956B] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                  <span className="w-12 h-12 rounded-full bg-brand-accent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                     <ArrowRight className="w-5 h-5 stroke-[1.6]" />
                   </span>
                   <span className="text-[14px] sm:text-[15px] font-normal text-white/95 group-hover:text-white transition-colors">
@@ -340,14 +340,14 @@ export default function EngagementModelsAndFooter() {
               <div>
                 <a
                   href="#get-in-touch"
-                  className="inline-flex items-center gap-3.5 text-[24px] sm:text-[28px] md:text-[32px] font-medium tracking-[-0.025em] text-white hover:text-[#EFECE6]/90 transition-colors group"
+                  className="inline-flex items-center gap-3.5 text-[24px] sm:text-[28px] md:text-[32px] font-medium tracking-[-0.025em] text-white hover:text-on-dark/90 transition-colors group"
                 >
                   <span>Get In Touch With Us</span>
-                  <ArrowRight className="w-5 h-5 stroke-[1.6] text-[#B5956B] transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="w-5 h-5 stroke-[1.6] text-brand-accent transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
 
                 <div className="mt-10 grid grid-cols-1 sm:grid-cols-12 gap-10 sm:gap-8 items-start">
-                  <div className="sm:col-span-5 space-y-6 text-[15px] sm:text-[16px] leading-[1.55] text-[#EFECE6]/90">
+                  <div className="sm:col-span-5 space-y-6 text-[15px] sm:text-[16px] leading-[1.55] text-on-dark/90">
                     <div>
                       <p>27 Division St, New York,</p>
                       <p>NY 10002, USA</p>
@@ -394,7 +394,7 @@ export default function EngagementModelsAndFooter() {
                       </button>
                     </form>
 
-                    <p className="mt-5 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#EFECE6]/70 max-w-[380px]">
+                    <p className="mt-5 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-on-dark/70 max-w-[380px]">
                       Our expertise, as well as our passion for strategic craft, sets
                       us apart from other advisories.
                     </p>
@@ -404,7 +404,7 @@ export default function EngagementModelsAndFooter() {
                         <a
                           key={item.label}
                           href={item.href}
-                          className="px-4.5 py-1.5 rounded-full border border-white/25 text-[12.5px] sm:text-[13px] text-[#EFECE6]/90 hover:border-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+                          className="px-4.5 py-1.5 rounded-full border border-white/25 text-[12.5px] sm:text-[13px] text-on-dark/90 hover:border-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
                         >
                           {item.label}
                         </a>
@@ -414,7 +414,7 @@ export default function EngagementModelsAndFooter() {
                 </div>
               </div>
 
-              <p className="mt-12 sm:mt-14 text-[13px] sm:text-[14px] text-[#EFECE6]/75">
+              <p className="mt-12 sm:mt-14 text-[13px] sm:text-[14px] text-on-dark/75">
                 Copyright © 2026 MALSON. All Rights Reserved
               </p>
             </div>

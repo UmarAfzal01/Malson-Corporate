@@ -16,7 +16,7 @@ const SERVICE_COLUMNS = [
         viewBox="0 0 56 56"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-[#B89672]"
+        className="text-brand-accent"
       >
         {/* Pie / Sector Chart Icon */}
         <circle cx="28" cy="28" r="17" stroke="currentColor" strokeWidth="1.5" />
@@ -49,7 +49,7 @@ const SERVICE_COLUMNS = [
         viewBox="0 0 56 56"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-[#B89672]"
+        className="text-brand-accent"
       >
         {/* Bar + Trend Line Icon */}
         <path
@@ -89,7 +89,7 @@ const SERVICE_COLUMNS = [
         viewBox="0 0 56 56"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-[#B89672]"
+        className="text-brand-accent"
       >
         {/* Target / Growth Rings with Nodes */}
         <circle cx="29" cy="29" r="14" stroke="currentColor" strokeWidth="1.4" />
@@ -124,10 +124,10 @@ export default function AdvisoryPlans() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-[560px] mx-auto"
         >
-          <p className="text-[10.5px] md:text-[11px] font-medium uppercase tracking-[0.24em] text-[#B89672]">
+          <p className="text-[10.5px] md:text-[11px] font-medium uppercase tracking-[0.24em] text-brand-accent">
             OUR PRICING PLANS
           </p>
-          <h2 className="mt-4 text-[34px] sm:text-[44px] md:text-[50px] font-medium tracking-[-0.03em] leading-[1.12] text-[#171B19]">
+          <h2 className="mt-4 text-[34px] sm:text-[44px] md:text-[50px] font-medium tracking-[-0.03em] leading-[1.12] text-heading">
             Choose the Plan that <br />
             Works for You
           </h2>
@@ -146,23 +146,23 @@ export default function AdvisoryPlans() {
                 delay: idx * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group bg-white hover:bg-[#ECE8E0] transition-colors duration-300 px-8 py-12 sm:px-10 sm:py-14 flex flex-col items-center text-center"
+              className="group bg-white hover:bg-surface transition-colors duration-300 px-8 py-12 sm:px-10 sm:py-14 flex flex-col items-center text-center"
             >
               <div className="h-[60px] flex items-center justify-center">
                 {col.icon}
               </div>
 
-              <h3 className="mt-6 text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] text-[#171B19]">
+              <h3 className="mt-6 text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] text-heading">
                 {col.title}
               </h3>
 
-              <p className="mt-4 text-[13px] sm:text-[13.5px] leading-[1.7] text-[#4E5450] max-w-[260px]">
+              <p className="mt-4 text-[13px] sm:text-[13.5px] leading-[1.7] text-body max-w-[260px]">
                 {col.description}
               </p>
 
               <a
                 href={col.href}
-                className="mt-7 inline-flex items-center justify-center rounded-full border border-[#171B19]/60 px-5 py-2 text-[11.5px] font-medium text-[#171B19] group-hover:border-[#171B19] hover:bg-[#171B19] hover:text-white transition-colors duration-300"
+                className="mt-7 inline-flex items-center justify-center rounded-full border border-heading/60 px-5 py-2 text-[11.5px] font-medium text-heading group-hover:border-heading hover:bg-heading hover:text-white transition-colors duration-300"
               >
                 Read More
               </a>

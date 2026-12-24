@@ -27,16 +27,16 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-[#EFECE6] pt-20 md:pt-28 pb-12 md:pb-16 overflow-x-clip"
+      className="relative bg-surface pt-20 md:pt-28 pb-12 md:pb-16 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-10">
         {/* Top Kicker & Centered Headline */}
         <div className="max-w-[820px] mx-auto text-center">
-          <p className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.22em] text-[#7D7972]">
+          <p className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.22em] text-body">
             MEASURING SUCCESS IN YOUR PROJECTS
           </p>
 
-          <h2 className="mt-4 text-[26px] sm:text-[34px] md:text-[42px] font-medium tracking-[-0.025em] leading-[1.2] text-[#171B19]">
+          <h2 className="mt-4 text-[26px] sm:text-[34px] md:text-[42px] font-medium tracking-[-0.025em] leading-[1.2] text-heading">
             We are Experts with In-depth Knowledge &amp; Experience in Areas such
             as Management, Finance, Information Technology, Marketing, Human
             Resources, &amp; More
@@ -47,7 +47,7 @@ export default function About() {
         <div className="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
           {/* Left Large Image */}
           <div className="lg:col-span-5">
-            <div className="aspect-[4/4.3] w-full overflow-hidden bg-[#DDD8CE]">
+            <div className="aspect-[4/4.3] w-full overflow-hidden bg-surface">
               <img
                 src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=85"
                 alt="Business advisors collaborating on strategy"
@@ -59,7 +59,7 @@ export default function About() {
           {/* Center-Right Copy, Stats, CTA & Lower Inset Image */}
           <div className="lg:col-span-4 lg:pl-4 flex flex-col justify-between">
             <div>
-              <p className="text-[12.5px] md:text-[13px] leading-[1.7] text-[#5F6561] max-w-[310px]">
+              <p className="text-[12.5px] md:text-[13px] leading-[1.7] text-body max-w-[310px]">
                 These agencies are typically staffed with professionals who have
                 specialized knowledge, skills, and experience in specific
                 fields, and they offer their expertise to help clients solve
@@ -69,19 +69,19 @@ export default function About() {
               {/* Metrics */}
               <div className="mt-7 grid grid-cols-2 gap-6 max-w-[320px]">
                 <div>
-                  <div className="text-[28px] md:text-[32px] font-medium tracking-[-0.03em] text-[#171B19] leading-none">
+                  <div className="text-[28px] md:text-[32px] font-medium tracking-[-0.03em] text-heading leading-none">
                     345+
                   </div>
-                  <div className="mt-2 text-[11px] text-[#6E7470]">
+                  <div className="mt-2 text-[11px] text-body">
                     Successful Cases
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[28px] md:text-[32px] font-medium tracking-[-0.03em] text-[#171B19] leading-none">
+                  <div className="text-[28px] md:text-[32px] font-medium tracking-[-0.03em] text-heading leading-none">
                     278
                   </div>
-                  <div className="mt-2 text-[11px] text-[#6E7470]">
+                  <div className="mt-2 text-[11px] text-body">
                     Trusted Clients
                   </div>
                 </div>
@@ -92,13 +92,13 @@ export default function About() {
                 <a
                   href="#companies"
                   aria-label="More About Company"
-                  className="w-10 h-10 rounded-full bg-[#C8A27A] hover:bg-[#163828] text-white flex items-center justify-center transition-colors duration-300 shrink-0"
+                  className="w-10 h-10 rounded-full bg-brand-accent hover:bg-brand-hover text-white flex items-center justify-center transition-colors duration-300 shrink-0"
                 >
                   <ArrowRight className="w-4 h-4 stroke-[1.75]" />
                 </a>
                 <a
                   href="#companies"
-                  className="text-[11px] font-medium text-[#2A2F2C] hover:text-[#163828] transition-colors"
+                  className="text-[11px] font-medium text-heading hover:text-brand-accent transition-colors"
                 >
                   More About Company
                 </a>
@@ -106,7 +106,7 @@ export default function About() {
             </div>
 
             {/* Smaller Secondary Inset Image */}
-            <div className="mt-10 lg:mt-14 lg:ml-14 w-[210px] sm:w-[235px] aspect-[4/3] overflow-hidden bg-[#DDD8CE]">
+            <div className="mt-10 lg:mt-14 lg:ml-14 w-[210px] sm:w-[235px] aspect-[4/3] overflow-hidden bg-surface">
               <img
                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
                 alt="Team reviewing project documentation"
@@ -117,7 +117,7 @@ export default function About() {
 
           {/* Far-Right Architectural Frame */}
           <div className="lg:col-span-3 lg:mt-24">
-            <div className="aspect-[3/3.6] w-full overflow-hidden bg-[#D5D9D6]">
+            <div className="aspect-[3/3.6] w-full overflow-hidden bg-surface">
               <img
                 src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
                 alt="Modern corporate architecture"
@@ -139,10 +139,10 @@ export default function About() {
             TICKER_ITEMS.map((item, idx) => (
               <span
                 key={`top-${repeatIdx}-${idx}`}
-                className="inline-flex items-center text-[42px] sm:text-[58px] md:text-[72px] font-normal tracking-[-0.03em] leading-[1.05] text-[#CBC7BE]"
+                className="inline-flex items-center text-[42px] sm:text-[58px] md:text-[72px] font-normal tracking-[-0.03em] leading-[1.05] text-line"
               >
                 <span>{item}</span>
-                <span className="mx-4 md:mx-6 text-[#D5D1C8]">–</span>
+                <span className="mx-4 md:mx-6 text-line">–</span>
               </span>
             ))
           )}
@@ -157,10 +157,10 @@ export default function About() {
             TICKER_ITEMS.map((item, idx) => (
               <span
                 key={`bot-${repeatIdx}-${idx}`}
-                className="inline-flex items-center text-[42px] sm:text-[58px] md:text-[72px] font-normal tracking-[-0.03em] leading-[1.05] text-[#163828]"
+                className="inline-flex items-center text-[42px] sm:text-[58px] md:text-[72px] font-normal tracking-[-0.03em] leading-[1.05] text-brand-accent"
               >
                 <span>{item}</span>
-                <span className="mx-4 md:mx-6 text-[#163828]/70">–</span>
+                <span className="mx-4 md:mx-6 text-brand-accent/70">–</span>
               </span>
             ))
           )}

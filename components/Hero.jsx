@@ -192,7 +192,7 @@ export default function Hero() {
                   transition={{
                     scale: { type: 'spring', stiffness: 280, damping: 20 },
                   }}
-                  className="w-[122px] h-[122px] sm:w-[136px] sm:h-[136px] rounded-full bg-[#163828] text-white flex items-center justify-center text-[12px] font-normal tracking-wide shadow-[0_16px_34px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black transition-colors duration-300"
+                  className="w-[122px] h-[122px] sm:w-[136px] sm:h-[136px] rounded-full bg-brand-accent text-white flex items-center justify-center text-[12px] font-normal tracking-wide shadow-[0_16px_34px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black transition-colors duration-300"
                 >
                   Get In Touch
                 </motion.a>

@@ -63,7 +63,7 @@ export default function WhatWeDoSection() {
   const beforeHighlight = activeMember.quote.replace(activeMember.highlight, "");
 
   return (
-    <section className="bg-[#141417] pt-24 pb-20 text-white sm:pt-28 sm:pb-24">
+    <section className="bg-brand-primary pt-24 pb-20 text-white sm:pt-28 sm:pb-24">
       <div className="mx-auto max-w-[1240px] px-6 sm:px-[44px]">
         <div className="mx-auto max-w-[820px] text-center">
           <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-white/80">
@@ -71,7 +71,7 @@ export default function WhatWeDoSection() {
           </p>
           <h2 className="mt-5 text-[34px] sm:text-[50px] lg:text-[56px] font-bold leading-[1.12] tracking-tight text-white">
             {beforeHighlight}
-            <span className="border-b-[3px] border-[#ff6a3d] pb-0.5 text-white">
+            <span className="border-b-[3px] border-brand-accent pb-0.5 text-white">
               {activeMember.highlight}
             </span>
           </h2>
@@ -93,7 +93,7 @@ export default function WhatWeDoSection() {
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 onMouseEnter={() => setActiveIndex(index)}
-                className="group relative aspect-[4/3.55] w-full overflow-hidden bg-[#1e1e24] text-left focus:outline-none"
+                className="group relative aspect-[4/3.55] w-full overflow-hidden bg-brand-primary text-left focus:outline-none"
               >
                 <img
                   src={member.image}
@@ -105,7 +105,7 @@ export default function WhatWeDoSection() {
                 <div
                   className={`absolute inset-0 transition-opacity duration-300 ${
                     isActive
-                      ? "bg-gradient-to-t from-[#2647ff]/95 via-[#2647ff]/45 to-transparent opacity-100"
+                      ? "bg-gradient-to-t from-brand-accent/95 via-brand-accent/45 to-transparent opacity-100"
                       : "bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70 group-hover:opacity-90"
                   }`}
                 />

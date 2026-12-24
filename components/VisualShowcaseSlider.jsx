@@ -219,7 +219,7 @@ export default function VisualShowcaseSlider() {
                   if (idx < trackIndex) goPrev();
                   else if (idx > trackIndex) goNext();
                 }}
-                className={`group/slide relative shrink-0 h-full w-[86vw] sm:w-[60vw] md:w-[54vw] lg:w-[50vw] overflow-hidden bg-[#ECE8E0] ${
+                className={`group/slide relative shrink-0 h-full w-[86vw] sm:w-[60vw] md:w-[54vw] lg:w-[50vw] overflow-hidden bg-surface ${
                   !isActive ? 'cursor-pointer' : ''
                 }`}
               >
@@ -244,7 +244,7 @@ export default function VisualShowcaseSlider() {
 
                 {/* Frosted Caption Strip + Expandable Hover Detail */}
                 <div
-                  className={`absolute inset-x-0 bottom-0 px-5 sm:px-7 py-3.5 sm:py-4 bg-white/38 backdrop-blur-md border-t border-white/35 text-white group-hover/slide:bg-[#163828]/82 group-hover/slide:backdrop-blur-lg ${
+                  className={`absolute inset-x-0 bottom-0 px-5 sm:px-7 py-3.5 sm:py-4 bg-white/38 backdrop-blur-md border-t border-white/35 text-white group-hover/slide:bg-brand-primary/82 group-hover/slide:backdrop-blur-lg ${
                     isSnapping ? '' : 'transition-all duration-300'
                   } ${isActive ? 'opacity-100' : 'opacity-75'}`}
                 >
@@ -265,7 +265,7 @@ export default function VisualShowcaseSlider() {
                         if (didDragRef.current) return;
                         goNext();
                       }}
-                      className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/45 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white/95 group-hover/slide:border-white group-hover/slide:bg-white group-hover/slide:text-[#163828] shrink-0 cursor-pointer ${
+                      className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/45 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white/95 group-hover/slide:border-white group-hover/slide:bg-white group-hover/slide:text-brand-accent shrink-0 cursor-pointer ${
                         isSnapping ? '' : 'transition-colors duration-300'
                       }`}
                     >
@@ -316,8 +316,8 @@ export default function VisualShowcaseSlider() {
                   isSnapping ? '' : 'transition-all duration-300'
                 } ${
                   isCurrent
-                    ? 'w-2.5 h-2.5 border border-[#171B19] bg-white scale-110'
-                    : 'w-1.5 h-1.5 bg-[#171B19] group-hover:bg-[#163828]'
+                    ? 'w-2.5 h-2.5 border border-heading bg-white scale-110'
+                    : 'w-1.5 h-1.5 bg-heading group-hover:bg-brand-accent'
                 }`}
               />
             </button>

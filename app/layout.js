@@ -17,7 +17,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${dmSans.variable} no-scrollbar`}>
-      <body className="font-sans bg-white text-[#171B19] antialiased no-scrollbar">
+      <body className="font-sans bg-white text-heading antialiased no-scrollbar">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

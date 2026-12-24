@@ -7,6 +7,7 @@ const BENEFIT_CARDS = [
   {
     id: '01',
     title: 'Maqsood Brothers',
+    theme: 'maqsood-brothers',
     description:
       'Government supply, contracting, Pakistan Railways',
     image: '/images/partners/01.png',
@@ -69,10 +70,10 @@ export default function GroupBenefitsAccordion() {
         {/* Header Row Above Accordion */}
         <div className="px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#78807C]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-body">
               OUR BENEFITS
             </p>
-            <h2 className="mt-3 text-[36px] sm:text-[46px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.08] text-[#171B19] max-w-[600px]">
+            <h2 className="mt-3 text-[36px] sm:text-[46px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.08] text-heading max-w-[600px]">
               Empowering Your Vision, <br />
               Every Step of the Way
             </h2>
@@ -82,10 +83,10 @@ export default function GroupBenefitsAccordion() {
             href="#about"
             className="inline-flex items-center gap-3.5 group self-start sm:self-auto lg:pr-8"
           >
-            <span className="w-11 h-11 rounded-full border border-[#171B19]/20 group-hover:bg-[#163828] group-hover:border-[#163828] group-hover:text-white text-[#171B19] flex items-center justify-center transition-all duration-300">
+            <span className="w-11 h-11 rounded-full border border-heading/20 group-hover:bg-brand-accent group-hover:border-brand-accent group-hover:text-white text-heading flex items-center justify-center transition-all duration-300">
               <ArrowRight className="w-4 h-4 stroke-[1.75]" />
             </span>
-            <span className="text-[12px] font-medium text-[#232825] group-hover:text-[#163828] transition-colors">
+            <span className="text-[12px] font-medium text-heading group-hover:text-brand-accent transition-colors">
               More About Company
             </span>
           </a>
@@ -109,6 +110,7 @@ export default function GroupBenefitsAccordion() {
             return (
               <div
                 key={card.id}
+                data-theme={card.theme}
                 onClick={() => handleSelect(idx)}
                 onMouseEnter={() => handleSelect(idx)}
                 style={{
@@ -164,7 +166,7 @@ export default function GroupBenefitsAccordion() {
                     <a
                       href={card.href}
                       onClick={(e) => e.stopPropagation()}
-                      className="mt-5 inline-flex items-center justify-center rounded-full border border-white/75 bg-black/20 px-4 py-1.5 text-[11px] font-normal text-white hover:bg-white hover:text-[#171B19] transition-colors"
+                      className={`mt-5 inline-flex items-center justify-center rounded-full border ${card.theme ? 'border-brand-highlight bg-brand-accent hover:bg-brand-hover' : 'border-white/75 bg-black/20 hover:bg-white hover:text-heading'} px-4 py-1.5 text-[11px] font-normal text-white transition-colors`}
                     >
                       Read More
                     </a>
@@ -194,7 +196,7 @@ export default function GroupBenefitsAccordion() {
 
       {/* Bottom Partner / Subsidiary Mark Strip */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-10">
-        <div className="mt-16 md:mt-20 pt-4 flex flex-wrap items-center justify-between gap-8 text-[#9EA4A0]">
+        <div className="mt-16 md:mt-20 pt-4 flex flex-wrap items-center justify-between gap-8 text-body">
           {/* Mark 1 */}
           <div className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
             <span className="text-[18px] font-bold tracking-tighter">///</span>
@@ -254,7 +256,7 @@ export default function GroupBenefitsAccordion() {
       <a
         href="#home"
         aria-label="Back To Top"
-        className="hidden xl:flex flex-col items-center gap-2 fixed right-3 bottom-8 z-30 text-[10px] tracking-wider text-[#8C928E] hover:text-[#163828] transition-colors [writing-mode:vertical-rl]"
+        className="hidden xl:flex flex-col items-center gap-2 fixed right-3 bottom-8 z-30 text-[10px] tracking-wider text-body hover:text-brand-accent transition-colors [writing-mode:vertical-rl]"
       >
         <span>Back To Top</span>
         <ArrowUp className="w-3 h-3 rotate-90" />

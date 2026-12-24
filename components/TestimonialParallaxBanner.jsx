@@ -73,7 +73,7 @@ export default function TestimonialParallaxBanner() {
       ref={sectionRef}
       id="testimonials"
       aria-label="Client Testimonials"
-      className="relative w-full min-h-[420px] sm:min-h-[480px] md:min-h-[540px] flex items-center justify-center overflow-hidden bg-[#163828]"
+      className="relative w-full min-h-[420px] sm:min-h-[480px] md:min-h-[540px] flex items-center justify-center overflow-hidden bg-brand-primary"
     >
       {/* Parallax Background Layer */}
       <motion.div
@@ -87,7 +87,7 @@ export default function TestimonialParallaxBanner() {
           className="w-full h-full object-cover object-center"
         />
         {/* Forest-tinted & dark editorial scrim for crisp white typography */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#163828]/70 via-black/45 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/70 via-black/45 to-black/35" />
         <div className="absolute inset-0 bg-black/20" />
       </motion.div>
 

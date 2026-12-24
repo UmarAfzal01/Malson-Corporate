@@ -124,7 +124,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
       className="w-full h-full"
     >
       <ambientLight intensity={0.85} />
-      <hemisphereLight args={['#FFFFFF', '#9AA59E', 1.1]} />
+      <hemisphereLight args={['#FFFFFF', '#E2E4E8', 1.1]} />
       <directionalLight
         position={[4, 6, 5]}
         intensity={2.2}
@@ -146,7 +146,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
         <Lightformer
           form="rect"
           intensity={2.2}
-          color="#F7FAF8"
+          color="#F5F6F7"
           position={[-6, 1, 5]}
           rotation={[0, Math.PI / 4, 0]}
           scale={[8, 6, 1]}
@@ -162,7 +162,7 @@ export default function TurbineEngineCanvas({ scrollProgressRef }) {
         <Lightformer
           form="rect"
           intensity={1.6}
-          color="#E6ECE8"
+          color="#E2E4E8"
           position={[0, -5, 2]}
           rotation={[-Math.PI / 2, 0, 0]}
           scale={[12, 10, 1]}

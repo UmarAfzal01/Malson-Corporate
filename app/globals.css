@@ -1,5 +1,49 @@
 @import "tailwindcss";
 
+/* Malson Group (parent brand): black, red, white */
+:root {
+  --brand-primary: #111111;
+  --brand-accent: #C8102E;
+  --brand-accent-hover: #9E0B22;
+  --brand-highlight: #C8102E;
+  --brand-highlight-text: #C8102E;
+  --bg-page: #FFFFFF;
+  --bg-surface: #F5F6F7;
+  --border-color: #E2E4E8;
+  --text-heading: #111111;
+  --text-body: #4A4F55;
+  --text-on-dark: #FFFFFF;
+}
+
+/* Maqsood Brothers (sub-brand): navy, blue, gold */
+[data-theme="maqsood-brothers"] {
+  --brand-primary: #0B1F3A;
+  --brand-accent: #16529A;
+  --brand-accent-hover: #103D75;
+  --brand-highlight: #C59B27;
+  --brand-highlight-text: #8A6808;
+  --bg-page: #FFFFFF;
+  --bg-surface: #F0F4F9;
+  --border-color: #D4DFEC;
+  --text-heading: #0B1F3A;
+  --text-body: #334155;
+  --text-on-dark: #FFFFFF;
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-hover: var(--brand-accent-hover);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-brand-highlight-text: var(--brand-highlight-text);
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-line: var(--border-color);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-on-dark: var(--text-on-dark);
+}
+
 @layer base {
   body {
     font-family: var(--font-sans), Arial, sans-serif;
@@ -27,9 +71,9 @@ body.no-scrollbar::-webkit-scrollbar,
     linear-gradient(
       90deg,
       rgba(255, 255, 255, 0.72) 0%,
-      rgba(248, 250, 249, 0.45) 42%,
-      rgba(22, 62, 43, 0.35) 72%,
-      rgba(15, 45, 31, 0.65) 100%
+      rgba(245, 246, 247, 0.45) 42%,
+      rgba(17, 17, 17, 0.35) 72%,
+      rgba(17, 17, 17, 0.65) 100%
     ),
     url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85');
   background-size: 115% auto;
@@ -42,7 +86,7 @@ body.no-scrollbar::-webkit-scrollbar,
 }
 
 .text-stroke-green {
-  -webkit-text-stroke: 1.25px #1E4634;
+  -webkit-text-stroke: 1.25px var(--brand-accent);
   color: transparent;
 }
 

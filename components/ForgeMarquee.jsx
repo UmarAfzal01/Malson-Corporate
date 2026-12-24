@@ -1,4 +1,4 @@
-function ForgeStar({ className = "h-12 w-12 sm:h-16 sm:w-16 text-[#ff6a3d]" }) {
+function ForgeStar({ className = "h-12 w-12 sm:h-16 sm:w-16 text-brand-accent" }) {
   return (
     <svg
       viewBox="0 0 48 48"
@@ -38,13 +38,13 @@ export default function ForgeMarquee() {
         <div className="animate-marquee-left hover:[animation-play-state:paused]">
           <MarqueeTrack
             label="METAL"
-            textClassName="text-[#ff6a3d]"
-            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-[#ff6a3d]"
+            textClassName="text-brand-accent"
+            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-brand-accent"
           />
           <MarqueeTrack
             label="METAL"
-            textClassName="text-[#ff6a3d]"
-            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-[#ff6a3d]"
+            textClassName="text-brand-accent"
+            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-brand-accent"
           />
         </div>
       </div>
@@ -54,13 +54,13 @@ export default function ForgeMarquee() {
         <div className="animate-marquee-right hover:[animation-play-state:paused]">
           <MarqueeTrack
             label="MASTERY"
-            textClassName="text-[#1c1c20]"
-            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-[#ff6a3d]"
+            textClassName="text-heading"
+            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-brand-accent"
           />
           <MarqueeTrack
             label="MASTERY"
-            textClassName="text-[#1c1c20]"
-            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-[#ff6a3d]"
+            textClassName="text-heading"
+            starClassName="h-11 w-11 sm:h-16 sm:w-16 text-brand-accent"
           />
         </div>
       </div>

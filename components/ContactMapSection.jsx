@@ -83,9 +83,9 @@ function MapPin({ active, onClick, label, x, y }) {
     >
       <path
         d="M0 -30C-8.5 -30 -15 -23.5 -15 -15C-15 -4.5 0 4 0 4C0 4 15 -4.5 15 -15C15 -23.5 8.5 -30 0 -30Z"
-        fill={active ? "#ff6a3d" : "#ffffff"}
+        fill={active ? "var(--brand-accent)" : "#ffffff"}
       />
-      <circle cx="0" cy="-15" r="5.2" fill="#17171a" />
+      <circle cx="0" cy="-15" r="5.2" fill="var(--brand-primary)" />
     </g>
   );
 }
@@ -129,7 +129,7 @@ export default function ContactMapSection() {
   return (
     <section
       id="contact"
-      className="bg-[#17171a] py-20 text-white sm:py-28"
+      className="bg-brand-primary py-20 text-white sm:py-28"
     >
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-14 px-6 sm:px-[44px] lg:grid-cols-12 lg:gap-10">
         {/* Left: Dotted World Map & Pins */}
@@ -139,7 +139,7 @@ export default function ContactMapSection() {
             className="h-auto w-full select-none overflow-visible"
             aria-label="Global offices map"
           >
-            <g fill="#52525b" opacity="0.55">
+            <g fill="var(--text-body)" opacity="0.55">
               {dots.map(([x, y]) => (
                 <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" />
               ))}
@@ -177,7 +177,7 @@ export default function ContactMapSection() {
                 placeholder="Name"
                 value={form.name}
                 onChange={handleChange("name")}
-                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#ff6a3d] focus:outline-none"
+                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
               />
               <input
                 type="text"
@@ -185,7 +185,7 @@ export default function ContactMapSection() {
                 placeholder="Last Name"
                 value={form.lastName}
                 onChange={handleChange("lastName")}
-                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#ff6a3d] focus:outline-none"
+                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -196,14 +196,14 @@ export default function ContactMapSection() {
                 placeholder="Email"
                 value={form.email}
                 onChange={handleChange("email")}
-                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#ff6a3d] focus:outline-none"
+                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
               />
               <input
                 type="tel"
                 placeholder="Phone"
                 value={form.phone}
                 onChange={handleChange("phone")}
-                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#ff6a3d] focus:outline-none"
+                className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -213,13 +213,13 @@ export default function ContactMapSection() {
               placeholder="Message"
               value={form.message}
               onChange={handleChange("message")}
-              className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#ff6a3d] focus:outline-none"
+              className="w-full border-b border-white/25 bg-transparent pb-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
             />
 
             <div className="flex flex-wrap items-center gap-7 pt-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2.5 text-[13px] font-semibold text-white transition-colors hover:text-[#ff6a3d]"
+                className="inline-flex items-center gap-2.5 text-[13px] font-semibold text-white transition-colors hover:text-white/70"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -242,7 +242,7 @@ export default function ContactMapSection() {
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
                   required
-                  className="h-3.5 w-3.5 rounded-none border border-white/60 bg-white accent-[#ff6a3d]"
+                  className="h-3.5 w-3.5 rounded-none border border-white/60 bg-white accent-brand-accent"
                 />
                 <span>
                   I agree that my data is{" "}
@@ -254,7 +254,7 @@ export default function ContactMapSection() {
             </div>
 
             {submitted && (
-              <p className="text-[13px] text-[#ff6a3d]">
+              <p className="text-[13px] text-white">
                 Sent for {PINS.find((p) => p.id === selectedPin)?.label}.
               </p>
             )}

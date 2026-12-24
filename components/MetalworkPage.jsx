@@ -200,7 +200,7 @@ const Eyebrow = ({ children, className = "" }) => (
 
 export default function MetalworkPage() {
   return (
-    <main className="overflow-x-hidden bg-[#1c1c20] font-sans text-white">
+    <main className="overflow-x-hidden bg-brand-primary font-sans text-white">
       <style>{`
         @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .marquee-track { animation: marquee 25s linear infinite; }
@@ -212,7 +212,7 @@ export default function MetalworkPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${IMG.hero})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[#1c1c20]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-brand-primary" />
 
         <div className="relative z-10 flex h-full w-full flex-col justify-end px-6 sm:px-[48px] pb-12 sm:pb-[88px]">
           <div className="w-full max-w-[1140px]">
@@ -244,7 +244,7 @@ export default function MetalworkPage() {
             <button
               type="button"
               style={{ fontSize: "clamp(15px, 1.15vw, 18px)" }}
-              className="sm:ml-[60px] mt-8 bg-[#ff6a3d] px-8 py-4 font-semibold text-white"
+              className="sm:ml-[60px] mt-8 bg-brand-accent px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-hover"
             >
               Explore Now
             </button>
@@ -258,10 +258,10 @@ export default function MetalworkPage() {
         <div className="relative h-[620px] sm:h-[680px] w-full max-w-[660px] shrink-0">
           {/* Grouped 1995 + Start in — right-aligned flush with forgeB's right edge */}
           <div className="absolute left-0 top-0 z-10 flex w-[430px] sm:w-[580px] flex-col items-end">
-            <h2 className="text-[84px] sm:text-[108px] font-semibold leading-none tracking-tight text-[#ff6a3d]">
+            <h2 className="text-[84px] sm:text-[108px] font-semibold leading-none tracking-tight text-brand-accent">
               1995
             </h2>
-            <span className="mt-1 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-[#ff6a3d]">
+            <span className="mt-1 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-brand-accent">
               Start in
             </span>
           </div>
@@ -300,7 +300,7 @@ export default function MetalworkPage() {
           </p>
           <button
             type="button"
-            className="mt-4 bg-[#3d5afe] px-7 py-3.5 text-[14px] sm:text-[15px] font-semibold text-white"
+            className="mt-4 bg-brand-accent px-7 py-3.5 text-[14px] sm:text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
           >
             About Us
           </button>
@@ -308,13 +308,13 @@ export default function MetalworkPage() {
       </section>
 
       {/* ================= PRODUCTS & SKILLS ================= */}
-      <section className="bg-white py-[96px] text-[#1c1c20]">
+      <section className="bg-white py-[96px] text-heading">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-[44px]">
           <div className="mx-auto max-w-[700px] text-center">
-            <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#1c1c20]">
+            <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-heading">
               Our products
             </p>
-            <h2 className="mt-4 text-[36px] sm:text-[50px] font-bold leading-[1.12] tracking-tight text-[#1c1c20]">
+            <h2 className="mt-4 text-[36px] sm:text-[50px] font-bold leading-[1.12] tracking-tight text-heading">
               Shaping metal for
               <br />
               endless possibilities
@@ -325,19 +325,19 @@ export default function MetalworkPage() {
             {products.map((p) => (
               <div
                 key={p.title}
-                className="group flex aspect-square flex-col items-center justify-center bg-[#f4f6f9] px-6 text-center transition-colors hover:bg-[#ebeff4]"
+                className="group flex aspect-square flex-col items-center justify-center bg-surface px-6 text-center transition-colors hover:bg-line"
               >
-                <span className="text-[#ff6a3d] transition-transform duration-300 group-hover:-translate-y-1">
+                <span className="text-brand-accent transition-transform duration-300 group-hover:-translate-y-1">
                   {p.icon}
                 </span>
-                <h4 className="mt-6 text-[20px] font-bold tracking-tight text-[#1c1c20]">
+                <h4 className="mt-6 text-[20px] font-bold tracking-tight text-heading">
                   {p.title}
                 </h4>
-                <p className="mt-2 text-[14px] text-[#6b7280]">{p.desc}</p>
+                <p className="mt-2 text-[14px] text-body">{p.desc}</p>
                 <div className="mt-6 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c9cfd8]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c9cfd8]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c9cfd8]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-line" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-line" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-line" />
                 </div>
               </div>
             ))}
@@ -346,13 +346,13 @@ export default function MetalworkPage() {
           {/* About us / skills */}
           <div className="mt-28 grid grid-cols-1 items-end gap-14 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#4b5563]">
+              <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-body">
                 About us
               </p>
-              <h3 className="mt-4 text-[40px] sm:text-[54px] font-bold leading-[1.08] tracking-tight text-[#1c1c20]">
+              <h3 className="mt-4 text-[40px] sm:text-[54px] font-bold leading-[1.08] tracking-tight text-heading">
                 Strength skill
               </h3>
-              <p className="mt-6 max-w-[490px] text-[15px] sm:text-[16px] leading-[1.7] text-[#6b7280]">
+              <p className="mt-6 max-w-[490px] text-[15px] sm:text-[16px] leading-[1.7] text-body">
                 Sed ut perspiciatis unde omnis iste natus ut perspic iatis unde
                 omnis iste perspiciatis ut perspiciatis unde omnis iste natus.
               </p>
@@ -360,7 +360,7 @@ export default function MetalworkPage() {
               <div className="mt-12 flex items-center gap-4">
                 <a
                   href="mailto:info@example.com"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f4f6f9] text-[#1c1c20] transition-colors hover:bg-[#e7ebf0]"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-heading transition-colors hover:bg-line"
                   aria-label="Email info@example.com"
                 >
                   <svg
@@ -378,7 +378,7 @@ export default function MetalworkPage() {
                 </a>
                 <a
                   href="mailto:info@example.com"
-                  className="text-[16px] font-medium text-[#1c1c20] hover:underline"
+                  className="text-[16px] font-medium text-heading hover:underline"
                 >
                   info@example.com
                 </a>
@@ -388,7 +388,7 @@ export default function MetalworkPage() {
             <div className="space-y-9 lg:pb-2">
               {skills.map((s) => (
                 <div key={s.name}>
-                  <div className="relative mb-3 flex items-center text-[16px] font-bold text-[#1c1c20]">
+                  <div className="relative mb-3 flex items-center text-[16px] font-bold text-heading">
                     <span>{s.name}</span>
                     <span
                       className="absolute -translate-x-full tabular-nums"
@@ -397,9 +397,9 @@ export default function MetalworkPage() {
                       {s.value}%
                     </span>
                   </div>
-                  <div className="h-[5px] w-full overflow-hidden rounded-full bg-[#e6ecf2]">
+                  <div className="h-[5px] w-full overflow-hidden rounded-full bg-line">
                     <div
-                      className="h-full rounded-full bg-[#2f55ff]"
+                      className="h-full rounded-full bg-brand-accent"
                       style={{ width: `${s.value}%` }}
                     />
                   </div>
@@ -417,12 +417,12 @@ export default function MetalworkPage() {
       />
 
       {/* ================= PARTNERS / COOPERATION ================= */}
-      <section className="bg-white py-[96px] text-[#1c1c20]">
+      <section className="bg-white py-[96px] text-heading">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-[44px]">
-          <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#4b5563]">
+          <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-body">
             Cooperation
           </p>
-          <h2 className="mt-4 max-w-[540px] text-[40px] sm:text-[56px] font-bold leading-[1.08] tracking-tight text-[#1c1c20]">
+          <h2 className="mt-4 max-w-[540px] text-[40px] sm:text-[56px] font-bold leading-[1.08] tracking-tight text-heading">
             Check our best
             <br />
             clients &amp; partners
@@ -431,19 +431,19 @@ export default function MetalworkPage() {
           <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
             {partners.map((partner) => (
               <div key={partner.name} className="group flex flex-col">
-                <div className="flex h-14 items-end text-[#c9cfd8] transition-colors duration-200 group-hover:text-[#1c1c20]">
+                <div className="flex h-14 items-end text-line transition-colors duration-200 group-hover:text-heading">
                   {partner.logo}
                 </div>
-                <h3 className="mt-5 text-[24px] font-bold tracking-tight text-[#1c1c20]">
+                <h3 className="mt-5 text-[24px] font-bold tracking-tight text-heading">
                   {partner.name}
                 </h3>
-                <p className="mt-3 max-w-[330px] text-[15px] leading-[1.6] text-[#6b7280]">
+                <p className="mt-3 max-w-[330px] text-[15px] leading-[1.6] text-body">
                   {partner.desc}
                 </p>
                 <a
                   href="#contact"
                   aria-label={`Learn more about ${partner.name}`}
-                  className="mt-6 inline-flex w-fit items-center text-[#1c1c20] transition-transform duration-200 group-hover:translate-x-1"
+                  className="mt-6 inline-flex w-fit items-center text-heading transition-transform duration-200 group-hover:translate-x-1"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -468,7 +468,7 @@ export default function MetalworkPage() {
       <ForgeMarquee />
 
       {/* ================= MODERN APPROACH ================= */}
-      <section className="bg-white py-20 sm:py-[100px] text-[#1c1c20]">
+      <section className="bg-white py-20 sm:py-[100px] text-heading">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-12 px-6 sm:px-[44px] lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Tall Welder Photo */}
           <div className="lg:col-span-6">
@@ -481,15 +481,15 @@ export default function MetalworkPage() {
 
           {/* Right Column: Copy + Bottom Grinder Photo */}
           <div className="flex flex-col lg:col-span-6 lg:pl-4">
-            <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#4b5563]">
+            <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-body">
               Modern approach
             </p>
-            <h2 className="mt-4 text-[38px] sm:text-[52px] font-bold leading-[1.08] tracking-tight text-[#1c1c20]">
+            <h2 className="mt-4 text-[38px] sm:text-[52px] font-bold leading-[1.08] tracking-tight text-heading">
               Innovative solutions
               <br />
               in metal fabrication
             </h2>
-            <p className="mt-5 max-w-[460px] text-[15px] sm:text-[16px] leading-[1.65] text-[#6b7280]">
+            <p className="mt-5 max-w-[460px] text-[15px] sm:text-[16px] leading-[1.65] text-body">
               Sed ut perspiciatis unde omnis iste natus ut perspic iatis unde
               omnis iste perspiciatis ut perspiciatis unde omnis iste natus.
             </p>

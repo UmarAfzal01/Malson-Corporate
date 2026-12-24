@@ -10,8 +10,8 @@ const SOLUTIONS = [
     title: 'Business Innovations',
     percent: '40%',
     share: 0.4,
-    dotColor: '#B5956B',
-    arcColor: '#B5956B',
+    dotColor: 'var(--brand-accent)',
+    arcColor: 'var(--brand-accent)',
     cornerClass: 'top-[16%] right-[1%] sm:right-[2%] text-left',
     dotStyle: { top: '21.5%', right: '17.2%' },
     description:
@@ -22,8 +22,8 @@ const SOLUTIONS = [
     title: 'Collaborative Approach',
     percent: '35%',
     share: 0.35,
-    dotColor: '#163828',
-    arcColor: '#163828',
+    dotColor: 'var(--brand-primary)',
+    arcColor: 'var(--brand-primary)',
     cornerClass: 'bottom-[15%] right-[1%] sm:right-[2%] text-left',
     dotStyle: { bottom: '21.5%', right: '17.2%' },
     description:
@@ -34,8 +34,8 @@ const SOLUTIONS = [
     title: 'Technology Integration',
     percent: '25%',
     share: 0.25,
-    dotColor: '#9EC5B6',
-    arcColor: '#9EC5B6',
+    dotColor: 'var(--brand-accent-hover)',
+    arcColor: 'var(--brand-accent-hover)',
     cornerClass: 'bottom-[15%] left-[1%] sm:left-[2%] text-right',
     dotStyle: { bottom: '21.5%', left: '17.2%' },
     description:
@@ -46,8 +46,8 @@ const SOLUTIONS = [
     title: 'Custom Solutions',
     percent: '10%',
     share: 0.1,
-    dotColor: '#DDD8CE',
-    arcColor: '#EAE6DF',
+    dotColor: 'var(--border-color)',
+    arcColor: 'var(--border-color)',
     cornerClass: 'top-[16%] left-[1%] sm:left-[2%] text-right',
     dotStyle: { top: '21.5%', left: '17.2%' },
     description:
@@ -112,7 +112,7 @@ function AnimatedStatNumber({ target, suffix, shouldStart }) {
   }, [shouldStart, target]);
 
   return (
-    <span className="text-[64px] sm:text-[82px] md:text-[96px] lg:text-[110px] font-medium leading-none tracking-[-0.04em] text-[#ECE7DD] select-none">
+    <span className="text-[64px] sm:text-[82px] md:text-[96px] lg:text-[110px] font-medium leading-none tracking-[-0.04em] text-line select-none">
       {displayValue}
       {suffix}
     </span>
@@ -175,7 +175,7 @@ export default function SolutionsDonutAndStats() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={isSectionInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="w-[74%] h-[74%] rounded-full border border-[#E7E4DE] flex items-center justify-center relative"
+              className="w-[74%] h-[74%] rounded-full border border-line flex items-center justify-center relative"
             >
               {/* Segmented Donut Chart */}
               <svg
@@ -257,12 +257,12 @@ export default function SolutionsDonutAndStats() {
                 >
                   <div
                     className={`text-[22px] sm:text-[26px] md:text-[30px] font-medium leading-none tracking-[-0.03em] transition-colors duration-300 ${
-                      isSelected ? 'text-[#163828]' : 'text-[#171B19]'
+                      isSelected ? 'text-brand-accent' : 'text-heading'
                     }`}
                   >
                     {item.percent}
                   </div>
-                  <div className="mt-1 text-[11.5px] sm:text-[13px] leading-[1.25] font-normal text-[#2A2F2C] group-hover:text-[#163828] transition-colors">
+                  <div className="mt-1 text-[11.5px] sm:text-[13px] leading-[1.25] font-normal text-heading group-hover:text-brand-accent transition-colors">
                     {lines.map((word, wIdx) => (
                       <span key={wIdx} className="block">
                         {word}
@@ -281,10 +281,10 @@ export default function SolutionsDonutAndStats() {
               animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#B5956B]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brand-accent">
                 WHY CHOOSE US
               </p>
-              <h2 className="mt-2.5 text-[32px] sm:text-[40px] md:text-[46px] font-medium tracking-[-0.03em] leading-[1.1] text-[#171B19] max-w-[480px]">
+              <h2 className="mt-2.5 text-[32px] sm:text-[40px] md:text-[46px] font-medium tracking-[-0.03em] leading-[1.1] text-heading max-w-[480px]">
                 We are Tailor Our <br />
                 Solutions Accordingly
               </h2>
@@ -317,8 +317,8 @@ export default function SolutionsDonutAndStats() {
                       <span
                         className={`text-[19px] sm:text-[22px] md:text-[24px] font-normal tracking-[-0.02em] leading-[1.25] transition-colors duration-300 ${
                           isOpen
-                            ? 'text-[#171B19] font-medium'
-                            : 'text-[#8E9390] group-hover:text-[#232825]'
+                            ? 'text-heading font-medium'
+                            : 'text-body group-hover:text-heading'
                         }`}
                       >
                         {item.title}
@@ -327,8 +327,8 @@ export default function SolutionsDonutAndStats() {
                       <span
                         className={`shrink-0 transition-transform duration-300 ${
                           isOpen
-                            ? 'text-[#171B19]'
-                            : 'text-[#8E9390] group-hover:text-[#232825]'
+                            ? 'text-heading'
+                            : 'text-body group-hover:text-heading'
                         }`}
                       >
                         {isOpen ? (
@@ -350,7 +350,7 @@ export default function SolutionsDonutAndStats() {
                       <div className="overflow-hidden">
                         <p
                           className={`pt-2.5 pr-4 text-[13px] sm:text-[14px] leading-[1.65] max-w-[470px] transition-opacity duration-300 ${
-                            isOpen ? 'text-[#2B302D] opacity-100' : 'opacity-0'
+                            isOpen ? 'text-heading opacity-100' : 'opacity-0'
                           }`}
                         >
                           {item.description}
@@ -387,7 +387,7 @@ export default function SolutionsDonutAndStats() {
                 shouldStart={areStatsInView}
               />
 
-              <div className="ml-[-14px] sm:ml-[-20px] md:ml-[-24px] relative z-10 text-[12px] sm:text-[13.5px] md:text-[14px] font-medium leading-[1.25] text-[#171B19]">
+              <div className="ml-[-14px] sm:ml-[-20px] md:ml-[-24px] relative z-10 text-[12px] sm:text-[13.5px] md:text-[14px] font-medium leading-[1.25] text-heading">
                 <span className="block">{stat.labelTop}</span>
                 <span className="block">{stat.labelBottom}</span>
               </div>

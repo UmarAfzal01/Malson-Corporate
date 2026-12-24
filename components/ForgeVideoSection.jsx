@@ -36,7 +36,7 @@ export default function ForgeVideoSection({
   };
 
   return (
-    <section className="relative h-[440px] w-full overflow-hidden bg-[#1c1c20]">
+    <section className="relative h-[440px] w-full overflow-hidden bg-brand-primary">
       <video
         ref={videoRef}
         src={src}
