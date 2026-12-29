@@ -19,7 +19,7 @@ const BENEFIT_CARDS = [
     description:
       'Turnkey engineering, manufacturing, industrial maintenance',
     image: '/images/partners/02.png',
-    href: '/work',
+    href: '/work02',
   },
   {
     id: '03',
