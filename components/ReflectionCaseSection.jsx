@@ -21,7 +21,6 @@ function AnimatedCounter({ value }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
 
-  // Split string like "2000+" or "92%" into number + suffix
   const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
   const numericTarget = match ? parseFloat(match[1]) : 0;
   const suffix = match ? match[2] : "";
@@ -62,9 +61,9 @@ export default function ReflectionCaseSection({
   speed = 1,
 }) {
   return (
-    <section className="flex h-[75svh] w-full flex-col overflow-hidden bg-[#f4f3f1] text-[#1c1c20]">
-      {/* Flexible Top Banner (takes remaining height within 100svh) */}
-      <div className="group relative min-h-[220px] flex-1 w-full overflow-hidden bg-[#1c1c20]">
+    <section className="flex w-full flex-col overflow-hidden bg-[#f4f3f1] text-[#1c1c20]">
+      {/* Fixed Image Banner Height (unchanged) */}
+      <div className="group relative h-[34svh] sm:h-[38svh] w-full shrink-0 overflow-hidden bg-[#1c1c20]">
         <img
           src={imageSrc}
           alt={imageAlt}
@@ -78,8 +77,9 @@ export default function ReflectionCaseSection({
         />
       </div>
 
-      {/* Editorial Split (pinned to bottom, compact padding to fit 100svh) */}
-      <div className="mx-auto w-full max-w-[1280px] shrink-0 px-6 py-8 sm:px-[44px] sm:py-10 lg:py-12">
+      {/* Editorial Content Section (taller height only here) */}
+  {/* Editorial Content Section (slightly reduced height) */}
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col justify-center min-h-[360px] sm:min-h-[400px] lg:min-h-[440px] px-6 py-12 sm:px-[44px] sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <motion.h2
@@ -105,7 +105,7 @@ export default function ReflectionCaseSection({
         </div>
 
         {/* Metrics Row */}
-        <div className="mt-7 sm:mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-10 md:pl-[41.666%]">
+        <div className="mt-8 sm:mt-11 grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-10 md:pl-[41.666%]">
           {metrics.map((item) => (
             <div key={item.label}>
               <p className="text-[11px] sm:text-[12px] font-medium text-[#8a8f98]">
