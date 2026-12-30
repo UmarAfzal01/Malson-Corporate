@@ -53,7 +53,7 @@ function HoverDetailCard({ card, index }) {
       />
 
       {/* Flush Edge-to-Edge White Details Panel on Hover / Focus */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-full border-t border-[#dcd5c9] bg-white p-6 sm:p-8 text-[#233352] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
+      <div className="min-h-[250px] pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-full border-t border-[#dcd5c9] bg-white p-6 sm:p-8 text-[#233352] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ff6a3d]">
             {card.eyebrow}
