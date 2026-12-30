@@ -10,7 +10,7 @@ const DEFAULT_CARDS = [
     description:
       "Structured audit readiness, safety frameworks, and operational controls built for multi-site manufacturing.",
     image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
+      "https://i.pinimg.com/1200x/3a/6b/c1/3a6bc1d9707de68cc4a66f870a9d937a.jpg",
     alt: "Engineer inspecting precision industrial hardware",
   },
   {
@@ -20,7 +20,7 @@ const DEFAULT_CARDS = [
     description:
       "Real-time throughput monitoring, supplier exposure mapping, and predictive variance modeling across corridors.",
     image:
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85",
+      "https://i.pinimg.com/1200x/86/91/9b/86919bdd3f7d06d32d568c2d31b67355.jpg",
     alt: "Leadership briefing with operations metrics",
   },
   {
@@ -30,7 +30,7 @@ const DEFAULT_CARDS = [
     description:
       "Cross-border contract structuring, capital allocation, and executive execution for enterprise expansion.",
     image:
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=85",
+      "https://i.pinimg.com/736x/d0/6a/e8/d06ae80bda3ac83c9b4f388f7465384e.jpg",
     alt: "Executive strategy review in modern boardroom",
   },
 ];
