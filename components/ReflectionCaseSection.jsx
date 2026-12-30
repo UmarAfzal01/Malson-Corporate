@@ -62,7 +62,7 @@ export default function ReflectionCaseSection({
   speed = 1,
 }) {
   return (
-    <section className="flex h-[85svh] w-full flex-col overflow-hidden bg-[#f4f3f1] text-[#1c1c20]">
+    <section className="flex h-[75svh] w-full flex-col overflow-hidden bg-[#f4f3f1] text-[#1c1c20]">
       {/* Flexible Top Banner (takes remaining height within 100svh) */}
       <div className="group relative min-h-[220px] flex-1 w-full overflow-hidden bg-[#1c1c20]">
         <img
