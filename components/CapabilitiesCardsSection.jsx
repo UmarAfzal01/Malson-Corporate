@@ -43,7 +43,7 @@ function HoverDetailCard({ card, index }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       tabIndex={0}
-      className="group relative aspect-[3/4] w-full overflow-hidden bg-[#233352] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a3d]"
+      className="group relative aspect-[3/3.5] w-full overflow-hidden bg-[#233352] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a3d]"
     >
       {/* Pure Full-Bleed Image at Rest */}
       <img
