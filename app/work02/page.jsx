@@ -4,6 +4,7 @@ import MetalworkPage from "@/components/MetalworkPage";
 import ReflectionCaseSection from "@/components/ReflectionCaseSection";
 import AboutCheckerboardSection from "@/components/AboutCheckerboardSection";
 import AdvisoryBannerSection from "@/components/AdvisoryBannerSection";
+import CloudTowerParallaxSection from "@/components/CloudTowerParallaxSection";
 import LogoCarouselSection from "@/components/LogoCarouselSection";
 import BuildingCloudParallaxSection from "@/components/BuildingCloudParallaxSection";
 import CapabilitiesCardsSection from "@/components/CapabilitiesCardsSection";
@@ -21,6 +22,7 @@ export default function Work02() {
         speed={5}
         />
       <LogoCarouselSection/>
+      <CloudTowerParallaxSection />
       <AboutCheckerboardSection />
       <CapabilitiesCardsSection/>
       <AdvisoryBannerSection />
