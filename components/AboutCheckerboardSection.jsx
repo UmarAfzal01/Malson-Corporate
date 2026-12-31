@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 
 const DEFAULT_ROWS = [
   {
     id: "row-1",
     pattern: ["stat", "image", "stat", "image"], // content - image - content - image
-    intervalMs: 4200,
     pairs: [
       {
         id: "cases",
@@ -21,7 +25,7 @@ const DEFAULT_ROWS = [
         image: {
           src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85",
           alt: "Executive leader in manufacturing operations",
-          objectPosition: "object-top",
+          objectPosition: "object-[50%_20%] lg:object-top",
         },
       },
       {
@@ -36,7 +40,7 @@ const DEFAULT_ROWS = [
         image: {
           src: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=85",
           alt: "Industrial director reviewing strategy",
-          objectPosition: "object-top",
+          objectPosition: "object-[50%_12%] lg:object-top",
         },
       },
       {
@@ -66,7 +70,7 @@ const DEFAULT_ROWS = [
         image: {
           src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1200&q=85",
           alt: "Operations lead in glass-walled office",
-          objectPosition: "object-top",
+          objectPosition: "object-[50%_28%] lg:object-top",
         },
       },
     ],
@@ -74,7 +78,6 @@ const DEFAULT_ROWS = [
   {
     id: "row-2",
     pattern: ["image", "stat", "image", "stat"], // image - content - image - content
-    intervalMs: 4800,
     pairs: [
       {
         id: "commitment",
@@ -103,7 +106,7 @@ const DEFAULT_ROWS = [
         image: {
           src: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85",
           alt: "Operations specialist in formal attire",
-          objectPosition: "object-top",
+          objectPosition: "object-[50%_18%] lg:object-top",
         },
       },
       {
@@ -200,73 +203,110 @@ function ImageCube({ image }) {
   );
 }
 
+// Tiles change one at a time; each change enters from the next side in this list.
+const DIRECTIONS = [
+  { x: "0%", y: "-100%" }, // from top
+  { x: "0%", y: "100%" }, // from bottom
+  { x: "-100%", y: "0%" }, // from left
+  { x: "100%", y: "0%" }, // from right
+];
+
+const SLIDE_EASE = [0.76, 0, 0.24, 1];
+
+// The new tile slides over the old one, which drifts the same way underneath.
+const TILE_VARIANTS = {
+  enter: (from) => ({ x: from.x, y: from.y, zIndex: 1 }),
+  center: { x: "0%", y: "0%", zIndex: 1 },
+  exit: (from) => ({
+    x: `${parseFloat(from.x) * -0.3}%`,
+    y: `${parseFloat(from.y) * -0.3}%`,
+    zIndex: 0,
+  }),
+};
+
 function reflectKind(kind) {
   return kind === "stat" ? "image" : "stat";
 }
 
-function CheckerboardRow({ row, paused }) {
-  const pausedRef = useRef(paused);
-  pausedRef.current = paused;
-
-  const [cycle, setCycle] = useState(0);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduced) return;
-    }
-
-    const timer = window.setInterval(() => {
-      if (pausedRef.current) return;
-      setCycle((c) => c + 1);
-    }, row.intervalMs || 4200);
-
-    return () => window.clearInterval(timer);
-  }, [row.intervalMs]);
-
-  const isReflected = cycle % 2 === 1;
-  const pairOffset = Math.floor(cycle / 2) * 4;
-  const pairs = row.pairs;
-
-  const cubes = row.pattern.map((baseKind, colIdx) => {
-    const kind = isReflected ? reflectKind(baseKind) : baseKind;
-    const pair = pairs[(colIdx + pairOffset) % pairs.length];
-
-    return {
-      colIdx,
-      kind,
-      data: kind === "stat" ? pair.stat : pair.image,
-      key: `${row.id}-col-${colIdx}-cycle-${cycle}-${kind}-${pair.id}`,
-    };
-  });
+function CheckerboardTile({ row, colIdx, changes, from }) {
+  const baseKind = row.pattern[colIdx];
+  const kind = changes % 2 === 1 ? reflectKind(baseKind) : baseKind;
+  // Moving two pairs along every second change keeps the same image or stat from
+  // appearing in two tiles of a row at once, even while it is partly changed.
+  const pair =
+    row.pairs[(colIdx + Math.floor(changes / 2) * 2) % row.pairs.length];
 
   return (
-    <div className="grid w-full grid-cols-1 bg-white sm:grid-cols-2 lg:grid-cols-4">
-      {cubes.map((cube) => (
-        <div
-          key={cube.colIdx}
-          className="relative aspect-[4/3] lg:aspect-square w-full overflow-hidden bg-white"
+    <div className="relative aspect-[4/3] lg:aspect-square w-full overflow-hidden bg-[#233352]">
+      <AnimatePresence initial={false} custom={from}>
+        <motion.div
+          key={changes}
+          custom={from}
+          variants={TILE_VARIANTS}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.95, ease: SLIDE_EASE, zIndex: { duration: 0 } }}
+          className="absolute inset-0 will-change-transform"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={cube.key}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full"
-            >
-              {cube.kind === "stat" ? (
-                <StatCube stat={cube.data} />
-              ) : (
-                <ImageCube image={cube.data} />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      ))}
+          {kind === "stat" ? (
+            <StatCube stat={pair.stat} />
+          ) : (
+            <ImageCube image={pair.image} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function CheckerboardGrid({ rows, stepMs }) {
+  const gridRef = useRef(null);
+  const inView = useInView(gridRef, { amount: 0.15 });
+  const reducedMotion = useReducedMotion();
+  const [step, setStep] = useState(0);
+
+  // Load every image up front so none of them slides in blank.
+  useEffect(() => {
+    if (!inView || reducedMotion) return;
+    rows.forEach((row) =>
+      row.pairs.forEach(({ image }) => {
+        new window.Image().src = image.src;
+      })
+    );
+  }, [inView, reducedMotion, rows]);
+
+  useEffect(() => {
+    if (!inView || reducedMotion) return;
+    const timer = window.setInterval(() => setStep((s) => s + 1), stepMs);
+    return () => window.clearInterval(timer);
+  }, [inView, reducedMotion, stepMs]);
+
+  const tiles = rows.flatMap((row) =>
+    row.pattern.map((_, colIdx) => ({ row, colIdx }))
+  );
+
+  return (
+    <div
+      ref={gridRef}
+      className="grid w-full grid-cols-1 bg-white sm:grid-cols-2 lg:grid-cols-4"
+    >
+      {tiles.map(({ row, colIdx }, i) => {
+        // Each step changes exactly one tile, in reading order.
+        const changes = Math.floor((step + tiles.length - 1 - i) / tiles.length);
+        const from =
+          DIRECTIONS[(i + Math.max(changes - 1, 0)) % DIRECTIONS.length];
+
+        return (
+          <CheckerboardTile
+            key={`${row.id}-${colIdx}`}
+            row={row}
+            colIdx={colIdx}
+            changes={changes}
+            from={from}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -276,15 +316,11 @@ export default function AboutCheckerboardSection({
   headingLines = ["Leading with", "Passion & Purpose."],
   subcopy = "Experience our passion for service and dedication to purpose as we lead with integrity and excellence in everything we do.",
   rows = DEFAULT_ROWS,
-  pauseOnHover = true,
+  stepMs = 1400,
 }) {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section
       id="about"
-      onMouseEnter={() => pauseOnHover && setPaused(true)}
-      onMouseLeave={() => pauseOnHover && setPaused(false)}
       className="w-full overflow-hidden bg-white text-[#1e232b]"
     >
       {/* Top Editorial Header */}
@@ -320,12 +356,8 @@ export default function AboutCheckerboardSection({
         </div>
       </div>
 
-      {/* Infinite Reflected Checkerboard Rows */}
-      <div className="flex w-full flex-col bg-white">
-        {rows.map((row) => (
-          <CheckerboardRow key={row.id} row={row} paused={paused} />
-        ))}
-      </div>
+      {/* Checkerboard: one tile changes at a time */}
+      <CheckerboardGrid rows={rows} stepMs={stepMs} />
     </section>
   );
 }
