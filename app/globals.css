@@ -138,16 +138,7 @@ body.no-scrollbar::-webkit-scrollbar,
 }
 
 
-/* Cloud tower section: words crossing the sky, and clouds bobbing in place */
-@keyframes sky-drift {
-  from {
-    transform: translate3d(-100%, 0, 0);
-  }
-  to {
-    transform: translate3d(100vw, 0, 0);
-  }
-}
-
+/* Cloud tower section: clouds bobbing in place */
 @keyframes cloud-float {
   from {
     transform: translate3d(-1.4%, 1.6%, 0);
@@ -158,10 +149,6 @@ body.no-scrollbar::-webkit-scrollbar,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky-word {
-    display: none;
-  }
-
   .cloud-float {
     animation: none !important;
   }

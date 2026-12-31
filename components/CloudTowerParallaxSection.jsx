@@ -5,6 +5,7 @@ import {
   motion,
   useMotionValue,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 
@@ -30,17 +31,19 @@ const FRONT_CLOUDS = [
 ];
 
 /*
- * Words cross the sky behind the clouds and tower. `top` is in svh, `seconds` is
- * one full crossing, and `start` (0-1) is how far along it is on page load.
- * Every word has its own row, sized in svh so opposite directions never collide;
- * 38-50svh is left free for the caption. The mix is fixed rather than random so
- * server and browser render the same thing.
+ * Words fly out of the distance and past the camera as the page scrolls.
+ * All start at the exact centre of the screen; `x` and `y` are the direction they
+ * spread in (vw and svh), and `range` is the stretch of scroll progress each trip takes.
  */
-const SKY_WORDS = [
-  { text: "Governance", top: 14, size: "clamp(24px, 3.6vw, 7svh)", direction: "right", seconds: 46, start: 0.55, opacity: 0.7 },
-  { text: "Trust", top: 25, size: "clamp(20px, 2.8vw, 5.5svh)", direction: "left", seconds: 36, start: 0.4, opacity: 0.6 },
-  { text: "Resilience", top: 54, size: "clamp(26px, 4vw, 8svh)", direction: "right", seconds: 54, start: 0.12, opacity: 0.85 },
+const FLY_WORDS = [
+  { text: "Governance", x: 23, y: -12, range: [0.1, 0.5] },
+  { text: "Trust", x: -23, y: -6, range: [0.27, 0.65] },
+  { text: "Resilience", x: 24, y: 3, range: [0.43, 0.82] },
 ];
+
+// Distance from the camera: 1 is normal size, 4 is a quarter, 0.3 is over triple.
+const FAR = 4;
+const NEAR = 0.3;
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -86,21 +89,36 @@ function Cloud({ cloud, index, progress }) {
   );
 }
 
-function SkyWord({ word }) {
+function FlyWord({ word, progress }) {
+  // Dividing by the same factor each step makes the approach feel steady.
+  const depth = useTransform(progress, (p) => {
+    const [start, end] = word.range;
+    const t = Math.min(Math.max((p - start) / (end - start), 0), 1);
+    return FAR * (NEAR / FAR) ** t;
+  });
+
+  // Perspective: the closer the word, the bigger and further from the centre.
+  // Subtracting the starting distance puts every word dead centre at first.
+  const transform = useTransform(depth, (d) => {
+    const spread = 1 / d - 1 / FAR;
+    const side = word.x < 0 ? -1 : 1;
+    return `translate(-50%, -50%) translate(calc(${side} * max(${Math.abs(word.x)}vw, 14svh) * ${spread}), ${word.y * spread}svh) scale(${NEAR / d})`;
+  });
+  const opacity = useTransform(depth, [NEAR, 0.55, 2.4, FAR], [0, 0.9, 0.8, 0]);
+
   return (
-    <span
+    <motion.span
+      aria-hidden="true"
       style={{
-        top: `${word.top}svh`,
-        fontSize: word.size,
-        opacity: word.opacity,
-        animation: `sky-drift ${word.seconds}s linear ${-word.seconds * word.start}s infinite ${
-          word.direction === "left" ? "reverse" : "normal"
-        }`,
+        transform,
+        opacity,
+        // Drawn at its largest and scaled down, so it stays sharp up close.
+        fontSize: `calc(max(3.4vw, 20px) / ${NEAR})`,
       }}
-      className="sky-word absolute left-0 whitespace-nowrap font-medium leading-none tracking-[-0.03em] text-[#0b4f9e] select-none will-change-transform"
+      className="pointer-events-none absolute left-1/2 top-1/2 z-[4] whitespace-nowrap font-medium leading-none tracking-[-0.03em] text-[#0b4f9e] select-none"
     >
       {word.text}
-    </span>
+    </motion.span>
   );
 }
 
@@ -120,7 +138,14 @@ export default function CloudTowerParallaxSection({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const progress = reducedMotion ? finished : scrollYProgress;
+  // Glides after the scroll position, which evens out jumpy wheel and touch steps.
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 70,
+    damping: 24,
+    mass: 0.6,
+    restDelta: 0.0005,
+  });
+  const progress = reducedMotion ? finished : smoothProgress;
 
   // The headline clears out before the spire reaches it.
   const headlineY = useTransform(progress, [0, 0.3], ["0svh", "-14svh"]);
@@ -131,37 +156,28 @@ export default function CloudTowerParallaxSection({
   // Keeps its lower floors from peeking out under the clouds at the start.
   const towerOpacity = useTransform(progress, [0.04, 0.14], [0, 1]);
 
-  // Words drift in once the headline is on its way out, so they never clash.
-  const wordsOpacity = useTransform(progress, [0.2, 0.38], [0, 1]);
-
   const captionY = useTransform(progress, [0.7, 0.88], ["4svh", "0svh"]);
   const captionOpacity = useTransform(progress, [0.7, 0.88], [0, 1]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[320svh] w-full text-[#233352] motion-reduce:h-svh"
+      className="relative h-[380svh] w-full text-[#233352] motion-reduce:h-svh"
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden bg-gradient-to-b from-[#79aedd] via-[#b9d6ee] to-[#eef5fb]">
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: wordsOpacity }}
-          className="pointer-events-none absolute inset-0"
-        >
-          {SKY_WORDS.map((word) => (
-            <SkyWord key={word.text} word={word} />
-          ))}
-        </motion.div>
-
         <div aria-hidden="true" className="absolute inset-0">
           {BACK_CLOUDS.map((cloud, i) => (
             <Cloud key={i} index={i} cloud={cloud} progress={progress} />
           ))}
         </div>
 
+        {FLY_WORDS.map((word) => (
+          <FlyWord key={word.text} word={word} progress={progress} />
+        ))}
+
         <motion.div
           style={{ y: headlineY, opacity: headlineOpacity }}
-          className="absolute inset-x-0 top-[19svh] px-6 text-center"
+          className="absolute inset-x-0 top-[19svh] z-[1] px-6 text-center"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em]">
             {eyebrow}
@@ -173,7 +189,7 @@ export default function CloudTowerParallaxSection({
 
         <motion.div
           style={{ y: towerY, opacity: towerOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center will-change-transform"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex justify-center will-change-transform"
         >
           <img
             src={towerSrc}
@@ -183,7 +199,7 @@ export default function CloudTowerParallaxSection({
           />
         </motion.div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[3]">
           {FRONT_CLOUDS.map((cloud, i) => (
             <Cloud key={i} index={i} cloud={cloud} progress={progress} />
           ))}
@@ -192,12 +208,12 @@ export default function CloudTowerParallaxSection({
         {/* Mist: melts into the white section below, and backs the caption on phones */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[24svh] bg-gradient-to-t from-white via-white/85 to-transparent lg:h-[10svh] lg:via-white/50"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[24svh] bg-gradient-to-t from-white via-white/85 to-transparent lg:h-[10svh] lg:via-white/50"
         />
 
         <motion.p
           style={{ y: captionY, opacity: captionOpacity }}
-          className="absolute inset-x-6 bottom-[5svh] mx-auto max-w-[340px] text-center text-[14px] font-medium leading-[1.55] lg:inset-x-auto lg:bottom-auto lg:left-[8vw] lg:top-[38svh] lg:mx-0 lg:max-w-[300px] lg:text-left lg:text-[18px]"
+          className="absolute inset-x-6 bottom-[5svh] z-[5] mx-auto max-w-[340px] text-center text-[14px] font-medium leading-[1.55] lg:inset-x-auto lg:bottom-auto lg:left-[8vw] lg:top-[38svh] lg:mx-0 lg:max-w-[300px] lg:text-left lg:text-[18px]"
         >
           {subcopy}
         </motion.p>
