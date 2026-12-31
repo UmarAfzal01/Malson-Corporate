@@ -29,6 +29,19 @@ const FRONT_CLOUDS = [
   { src: CLOUD_2, left: 36, bottom: -16, width: "max(76vw, 90svh)", x: 8, y: 8, opacity: 1 },
 ];
 
+/*
+ * Words cross the sky behind the clouds and tower. `top` is in svh, `seconds` is
+ * one full crossing, and `start` (0-1) is how far along it is on page load.
+ * Every word has its own row, sized in svh so opposite directions never collide;
+ * 38-50svh is left free for the caption. The mix is fixed rather than random so
+ * server and browser render the same thing.
+ */
+const SKY_WORDS = [
+  { text: "Governance", top: 14, size: "clamp(24px, 3.6vw, 7svh)", direction: "right", seconds: 46, start: 0.55, opacity: 0.7 },
+  { text: "Trust", top: 25, size: "clamp(20px, 2.8vw, 5.5svh)", direction: "left", seconds: 36, start: 0.4, opacity: 0.6 },
+  { text: "Resilience", top: 54, size: "clamp(26px, 4vw, 8svh)", direction: "right", seconds: 54, start: 0.12, opacity: 0.85 },
+];
+
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
 function usePrefersReducedMotion() {
@@ -43,15 +56,12 @@ function usePrefersReducedMotion() {
   );
 }
 
-function Cloud({ cloud, progress }) {
+function Cloud({ cloud, index, progress }) {
   const x = useTransform(progress, [0, 0.8], ["0vw", `${cloud.x}vw`]);
   const y = useTransform(progress, [0, 0.8], ["0svh", `${cloud.y}svh`]);
 
   return (
-    <motion.img
-      src={cloud.src}
-      alt=""
-      draggable={false}
+    <motion.div
       style={{
         x,
         y,
@@ -60,8 +70,37 @@ function Cloud({ cloud, progress }) {
         width: cloud.width,
         opacity: cloud.opacity,
       }}
-      className="absolute h-auto max-w-none -translate-x-1/2 select-none will-change-transform"
-    />
+      className="absolute -translate-x-1/2 will-change-transform"
+    >
+      {/* Scroll moves the wrapper; the float runs on the image, so they add up. */}
+      <img
+        src={cloud.src}
+        alt=""
+        draggable={false}
+        style={{
+          animation: `cloud-float ${6 + ((index * 5) % 7) * 0.8}s ease-in-out ${index * -2.3}s infinite alternate`,
+        }}
+        className="cloud-float block h-auto w-full max-w-none select-none"
+      />
+    </motion.div>
+  );
+}
+
+function SkyWord({ word }) {
+  return (
+    <span
+      style={{
+        top: `${word.top}svh`,
+        fontSize: word.size,
+        opacity: word.opacity,
+        animation: `sky-drift ${word.seconds}s linear ${-word.seconds * word.start}s infinite ${
+          word.direction === "left" ? "reverse" : "normal"
+        }`,
+      }}
+      className="sky-word absolute left-0 whitespace-nowrap font-medium leading-none tracking-[-0.03em] text-[#0b4f9e] select-none will-change-transform"
+    >
+      {word.text}
+    </span>
   );
 }
 
@@ -92,6 +131,9 @@ export default function CloudTowerParallaxSection({
   // Keeps its lower floors from peeking out under the clouds at the start.
   const towerOpacity = useTransform(progress, [0.04, 0.14], [0, 1]);
 
+  // Words drift in once the headline is on its way out, so they never clash.
+  const wordsOpacity = useTransform(progress, [0.2, 0.38], [0, 1]);
+
   const captionY = useTransform(progress, [0.7, 0.88], ["4svh", "0svh"]);
   const captionOpacity = useTransform(progress, [0.7, 0.88], [0, 1]);
 
@@ -101,9 +143,19 @@ export default function CloudTowerParallaxSection({
       className="relative h-[320svh] w-full text-[#233352] motion-reduce:h-svh"
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden bg-gradient-to-b from-[#79aedd] via-[#b9d6ee] to-[#eef5fb]">
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: wordsOpacity }}
+          className="pointer-events-none absolute inset-0"
+        >
+          {SKY_WORDS.map((word) => (
+            <SkyWord key={word.text} word={word} />
+          ))}
+        </motion.div>
+
         <div aria-hidden="true" className="absolute inset-0">
           {BACK_CLOUDS.map((cloud, i) => (
-            <Cloud key={i} cloud={cloud} progress={progress} />
+            <Cloud key={i} index={i} cloud={cloud} progress={progress} />
           ))}
         </div>
 
@@ -133,7 +185,7 @@ export default function CloudTowerParallaxSection({
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {FRONT_CLOUDS.map((cloud, i) => (
-            <Cloud key={i} cloud={cloud} progress={progress} />
+            <Cloud key={i} index={i} cloud={cloud} progress={progress} />
           ))}
         </div>
 
